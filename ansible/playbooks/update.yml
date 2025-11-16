@@ -1,0 +1,11 @@
+---
+- hosts: all
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        upgrade: yes
+    - name: Reboot machines
+      reboot:
+        msg: "Rebooting in 5 seconds..."
